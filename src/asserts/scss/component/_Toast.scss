@@ -32,6 +32,34 @@
   }
 }
 
+.search_toast {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  gap: 8px;
+  padding: 16px 30px;
+  background-color: #FFF5F5 ;
+  color: #C53030;
+  border: 1.5px solid #F5A0A0;
+  border-radius: 10px;
+  bottom: 32px;
+  left: 50%;
+  font-size: 1.6rem;
+  font-weight: 700;
+  flex-wrap: nowrap;
+  z-index: 10000;
+  transform: translateX(-50%);
+  animation: slideUp 0.3s ease;
+
+  svg {
+    color: #E53E3E;
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+  
+
+}
+
 @keyframes slideUp {
   from { opacity: 0; transform: translateX(-50%) translateY(12px); }
   to   { opacity: 1; transform: translateX(-50%) translateY(0); }

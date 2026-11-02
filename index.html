@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 
 <head>
   <!-- Google Tag Manager -->
@@ -12,6 +12,16 @@
           'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
     })(window, document, 'script', 'dataLayer', 'GTM-W4S723NV');</script>
   <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G9YWNXNLYP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G9YWNXNLYP');
+</script>
 
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/img/Logo.png" />
@@ -28,8 +38,18 @@
   <script>
     (function () { var w = window; if (w.ChannelIO) { return w.console.error("ChannelIO script included twice."); } var ch = function () { ch.c(arguments); }; ch.q = []; ch.c = function (args) { ch.q.push(args); }; w.ChannelIO = ch; function l() { if (w.ChannelIOInitialized) { return; } w.ChannelIOInitialized = true; var s = document.createElement("script"); s.type = "text/javascript"; s.async = true; s.src = "https://cdn.channel.io/plugin/ch-plugin-web.js"; var x = document.getElementsByTagName("script")[0]; if (x.parentNode) { x.parentNode.insertBefore(s, x); } } if (document.readyState === "complete") { l(); } else { w.addEventListener("DOMContentLoaded", l); w.addEventListener("load", l); } })();
 
+    const pluginInfo = JSON.parse(
+      localStorage.getItem(
+        'Channel.plugin_info.e3cf23d6-4480-4e7c-b88d-0c1f41c44584'
+      ) || '{}'
+    );
+
     ChannelIO('boot', {
-      "pluginKey": "af18c071-5031-4dcd-8055-f0b813c80c6a"
+      pluginKey: 'e3cf23d6-4480-4e7c-b88d-0c1f41c44584',
+      memberId:pluginInfo.channelId,
+      profile: {
+        name: localStorage.getItem('username') || ''
+      }
     });
   </script>
 

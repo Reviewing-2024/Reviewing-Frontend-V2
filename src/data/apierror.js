@@ -34,23 +34,20 @@ export const handleApiError = (error, {logout}) => {
       switch (code) {
 
         case "AUTH_401_EXPIRED_REFRESH": 
-          alert(message);
           logout();
           break;
         
         case "COMMON_404_NOT_FOUND": 
-          alert(message);
           logout();
           break;
         
         case "AUTH_401_EXPIRED_ACCESS":
-          alert(message);
           logout();
           break;
 
         default:
           alert(message);
-           logout();
+          logout();
           break;
       }
 
