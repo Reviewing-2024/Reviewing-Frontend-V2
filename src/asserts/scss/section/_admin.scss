@@ -6,7 +6,7 @@
     padding: 65px 32px 32px 32px;
 
     @media (max-width: 768px) {
-        padding: 65px 0 32px 0;
+        padding: 65px 10px 32px 10px;
     }
 
     .admin-title {
@@ -93,6 +93,11 @@
                 background: var(--white);
                 border-radius: 12px;
                 border: 1px solid #eee;
+
+                @media (max-width: 768px) {
+                    display: flex;
+                    flex-direction: column;
+                }
 
             }
 
@@ -231,6 +236,21 @@
                 justify-content: center;
                 max-width: 18rem;
 
+                @media (max-width: 768px) {
+                    flex-direction: row;
+                    width: 100%;
+                    max-width: none;
+
+                    margin-left: 0;
+                    padding-left: 0;
+
+                    button, .review-APPROVED, .review-REJECT {
+                        flex: 1;
+                    }
+
+
+                }
+
                 button {
                     display: flex;
                     align-items: center;
@@ -286,9 +306,11 @@
                     text-align: center;
 
                 }
+
             }
 
         }
+
     }
 
 }
