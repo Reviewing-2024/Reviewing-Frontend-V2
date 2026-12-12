@@ -160,6 +160,7 @@ export const setupInterceptors = (logout) => {
 
 
         } catch (refreshError) {
+          console.log(refreshError)
 
           // 대기 중인 요청 실패 처리
 
@@ -176,7 +177,7 @@ export const setupInterceptors = (logout) => {
 
           if (
             refreshCode ===
-            "AUTH_401_EXPIRED_REFRESH"
+            "AUTH_401_EXPIRED_REFRESH","ERR_BAD_REQUEST"
           ) {
 
             const message =
