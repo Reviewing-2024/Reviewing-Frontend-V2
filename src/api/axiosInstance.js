@@ -182,12 +182,8 @@ export const setupInterceptors = (logout) => {
             const message =
               refreshError.response?.data?.error?.message;
 
-            alert(
-              message ||
-              "로그인이 만료되었습니다. 다시 로그인해주세요."
-            );
-
             logout();
+            window.location.reload()
           }
 
 

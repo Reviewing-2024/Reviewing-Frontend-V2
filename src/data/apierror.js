@@ -4,7 +4,7 @@ export const handleApiError = (error, {logout}) => {
 
 
   const code = error.response?.data?.error?.code;
-  console.log(code)
+  console.log(error)
   const message = error.response?.data?.error?.message;
 
   ///api/v1/auth/reissue 호출 (refresh 쿠키 자동 전송) 했을때 401error가 나타날때
