@@ -6,6 +6,7 @@ import "../../asserts/scss/section/_header.scss";
 import Login from "./Login";
 import { useAuth } from "../../context/AuthContext";
 import { RiArrowDropDownLine } from "react-icons/ri";
+import ThemeToggle from "../component/ThemeToggle";
 
 const Header = () => {
   const { isLogin, username, logout, profileImage } = useAuth();
@@ -51,8 +52,8 @@ const Header = () => {
         <a className="header-logo" href="/">
           <img className="logo" src="/img/NavLogo.png" alt="Reviewing" />
         </a>
-
         <div className="header__content__userbtn">
+          <ThemeToggle />
           {isLogin ? (
             <div className="user-menu" ref={menuRef}>
               <button

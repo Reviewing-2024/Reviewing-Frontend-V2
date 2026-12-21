@@ -1,4 +1,6 @@
 :root {
+    color-scheme: light; // 브라우저 기본 UI(스크롤바, input 등)를 라이트로
+
     --mainfont-nanum: "nanumSquareNeo";
     --mainfont-nexon: "nexonLv1";
   
@@ -25,7 +27,68 @@
     --boxshadow-blue: #BEDBFF;
 
     --yellow: #FDC700; //star
-    
+
+    // ─────────────────────────────────────────────
+    // 용도 기반(semantic) 색상 변수 — 다크모드 대응용
+    // 위의 색깔 기반 변수(--white, --black ...)는 기존 코드 호환을 위해 그대로 둔다.
+    // 새로 작성·수정하는 스타일은 아래 --color-* 변수를 사용한다.
+    // 다크 테마 값은 [data-theme="dark"] 블록에서 이 변수들만 덮어쓴다.
+    // ─────────────────────────────────────────────
+
+    // 배경
+    --color-bg: var(--white);               // 페이지 배경
+    --color-surface: var(--white);          // 카드, 헤더, 모달 배경
+    --color-surface-sub: var(--white200);   // 아이템 영역 등 보조 배경
+    --color-hover: var(--black300);         // hover 배경
+
+    // 글자
+    --color-text: var(--black);             // 본문 글자
+    --color-text-strong: var(--black400);   // 제목
+    --color-text-sub: var(--gray200);       // 보조 글자 (강사 이름 등)
+    --color-text-muted: var(--gray300);     // 더 약한 보조 글자
+    --color-text-secondary: var(--black200); // 본문보다 약간 옅은 글자 (설명, 드롭다운 버튼)
+    --color-text-faint: var(--gray100);     // 가장 옅은 글자·아이콘 (비활성 찜 버튼, 안내 문구)
+
+    // 반전 (어두운 배경 + 밝은 글자: 선택된 카테고리 알약 등)
+    --color-inverse-bg: var(--black100);
+    --color-on-inverse: #fff;
+
+    // 테두리
+    --color-border: var(--white100);        // 플랫폼, 카테고리, 카드 테두리
+    --color-border-strong: var(--white300); // 흰색 버튼 테두리
+    --color-divider: rgba(0, 0, 0, 0.10);        // 반투명 구분선 (헤더 하단 등)
+    --color-divider-subtle: rgba(0, 0, 0, 0.06); // 더 옅은 반투명 테두리 (드롭다운, 유저 버튼)
+    --color-border-hover: #D1D5DB;          // hover 시 테두리, 점선 업로드 영역, 스크롤바
+    --color-focus-ring: #93C5FD;            // 입력창 focus 테두리
+
+    // 포인트(파랑)
+    --color-primary: var(--blue);           // 파란 버튼 배경, 강조 테두리 (위에 흰 글자가 올라감)
+    --color-primary-text: var(--blue);      // 파란 글자 (활성 탭, 링크 등)
+    --color-primary-soft: var(--blue100);   // 연파랑 버튼 배경
+    --color-primary-shadow: var(--boxshadow-blue);
+    --color-on-primary: #fff;               // 파란 버튼 위 글자 (테마와 무관하게 흰색 고정)
+
+    // 위험(거절, 삭제, 오류)
+    --color-danger: #E53E3E;
+    --color-danger-strong: #C53030;
+    --color-danger-soft: #FFF5F5;           // 위험 영역 배경
+    --color-danger-border: #F5A0A0;
+    --color-danger-deep: #742A2A;           // 거절 사유 본문처럼 더 진한 빨강 글자
+
+    // 기타
+    --color-star: var(--yellow);
+    --color-overlay: rgba(0, 0, 0, 0.5);    // 모달 뒤 반투명 배경
+    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10);
+    --shadow-popover: 0 10px 25px rgba(0, 0, 0, 0.12); // 드롭다운 등 떠 있는 요소
+    --shadow-pill: 0 0 3px #999;                        // 헤더 유저 버튼 외곽
+
+    // 컴포넌트 전용
+    --color-skeleton: #eee;                 // 스켈레톤 기본
+    --color-skeleton-shine: #ddd;           // 스켈레톤 반짝임
+    --color-badge-bg: rgba(255, 255, 255, 0.90); // 썸네일 위 플랫폼 뱃지
+    --color-card-outline: transparent;      // 테두리 없는 카드·모달 외곽선 (라이트에서는 안 보임)
+    --logo-filter: none;                    // 파란 로고 이미지 보정
+
     // 폰트 셋팅
     font-family: var(--mainfont-nanum), var(--mainfont-nexon);
     line-height: 20px;
@@ -43,4 +106,67 @@
     @media (max-width: 800px) {
         line-height: 1.4;
     }
+}
+
+// ─────────────────────────────────────────────
+// 다크 테마
+// ThemeToggle이 <html data-theme="dark">를 설정하면 적용된다.
+// 용도 기반 변수(--color-*)만 덮어쓰고, 기존 색깔 기반 변수(--white, --black ...)는 건드리지 않는다.
+// :root와 명시도가 같으므로 반드시 :root 블록보다 뒤에 둔다.
+// ─────────────────────────────────────────────
+[data-theme="dark"] {
+    color-scheme: dark; // 스크롤바, input, select 등 브라우저 기본 UI도 다크로
+
+    // 배경 (bg보다 surface가 밝아 카드·헤더가 떠 보이도록)
+    --color-bg: #090E1A;
+    --color-surface: #151E2E;
+    --color-surface-sub: #060A14;
+    --color-hover: #1F2A3D;
+
+    // 글자
+    --color-text: #E5E7EB;
+    --color-text-strong: #F8FAFC;
+    --color-text-sub: #A3B1C6;
+    --color-text-muted: #8796AC;
+    --color-text-secondary: #CBD5E1;
+    --color-text-faint: #7E8CA3;
+
+    // 반전: 다크에서는 밝은 알약 + 어두운 글자
+    --color-inverse-bg: #E2E8F0;
+    --color-on-inverse: #0F172A;
+
+    // 테두리
+    --color-border: #334155;
+    --color-border-strong: #475569;
+    --color-divider: rgba(255, 255, 255, 0.10);
+    --color-divider-subtle: rgba(255, 255, 255, 0.08);
+    --color-border-hover: #64748B;
+    --color-focus-ring: #3B82F6;
+
+    // 포인트(파랑): 용도별로 밝기를 나눠 대비 4.5:1 이상 확보
+    --color-primary: #2563EB;       // 버튼 배경: 흰 글자가 잘 보이도록 더 진하게
+    --color-primary-text: #60A5FA;  // 글자: 어두운 배경에서 잘 보이도록 더 밝게
+    --color-primary-soft: #1E3A5F;
+    --color-primary-shadow: rgba(59, 130, 246, 0.35);
+    // --color-on-primary는 #fff 그대로 유지
+
+    // 위험
+    --color-danger: #F87171;
+    --color-danger-strong: #FCA5A5;
+    --color-danger-soft: #3B1D1D;
+    --color-danger-border: #7F1D1D;
+    --color-danger-deep: #FECACA;
+
+    // 기타 (--color-star는 다크에서도 잘 보이므로 그대로)
+    --color-overlay: rgba(0, 0, 0, 0.7);
+    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.40), 0 1px 2px -1px rgba(0, 0, 0, 0.40);
+    --shadow-popover: 0 10px 25px rgba(0, 0, 0, 0.50);
+    --shadow-pill: 0 0 0 1px var(--color-border); // 어두운 배경에선 회색 번짐 대신 얇은 테두리
+
+    // 컴포넌트 전용
+    --color-skeleton: #151E2E;
+    --color-skeleton-shine: #1F2A3D;
+    --color-badge-bg: rgba(9, 14, 26, 0.85);
+    --color-card-outline: var(--color-border); // 배경과 비슷한 카드가 묻히지 않도록 얇은 외곽선
+    --logo-filter: brightness(1.8);         // 로고 파랑(#004FDE)을 밝혀 어두운 헤더 대비 2.5 → 5.0
 }

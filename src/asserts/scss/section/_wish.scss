@@ -1,5 +1,5 @@
 #wish {
-    background: var(--white200);
+    background: var(--color-surface-sub);
     min-height: 100vh;
     max-width: 1200px;
     margin: 0 auto;
@@ -39,22 +39,22 @@
                     flex-shrink: 0;
                     border-radius: 100px;
                     font-weight: 700;
-                    border: 1px solid var(--white100);
-                    color: var(--black);
-                    background: var(--white);
+                    border: 1px solid var(--color-border);
+                    color: var(--color-text);
+                    background: var(--color-surface);
                     transition: 0.4s;
                 }
 
                 a:hover {
-                    border: 1px solid var(--blue);
-                    box-shadow: 0 1px 6px -1px var(--boxshadow-blue), 0 2px 4px -2px var(--boxshadow-blue);
+                    border: 1px solid var(--color-primary);
+                    box-shadow: 0 1px 6px -1px var(--color-primary-shadow), 0 2px 4px -2px var(--color-primary-shadow);
                 }
 
                 .active {
-                    color: var(--white);
-                    background: var(--blue);
-                    border: 1px solid var(--blue);
-                    box-shadow: 0 3px 6px -1px var(--boxshadow-blue), 0 2px 4px -2px var(--boxshadow-blue);
+                    color: var(--color-on-primary);
+                    background: var(--color-primary);
+                    border: 1px solid var(--color-primary);
+                    box-shadow: 0 3px 6px -1px var(--color-primary-shadow), 0 2px 4px -2px var(--color-primary-shadow);
                 }
             }
 
@@ -74,17 +74,17 @@
             svg {
                 width: 20px;
                 height: 20px;
-                color: var(--blue);
+                color: var(--color-primary-text);
 
             }
 
             span {
-                color: var(--black200);
+                color: var(--color-text-secondary);
             }
 
             .courseCount {
                 font-weight: 900;
-                color: var(--blue);
+                color: var(--color-primary-text);
             }
         }
 
@@ -105,12 +105,12 @@
                     font-size: 2rem;
                     font-weight: 700;
                     margin-bottom: 12px;
-                    color: #45556C;
+                    color: var(--color-text-secondary);
                 }
 
                 p {
                     font-size: 1.5rem;
-                    color: #888;
+                    color: var(--color-text-faint);
                 }
             }
         }
