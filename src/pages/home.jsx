@@ -29,7 +29,6 @@ const Home = () => {
   const [category, setCategory] = useState([]);
   const [subCategory, setSubCategory] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [scrollLoading, setScrollLoading] = useState(false);
   const [error, setError] = useState(null);
   const [current_category, setCurrent_category] = useState({ title: "기본순", sort: 'createdAt' });
   const [sort_category_open, setSort_category_open] = useState(false);
@@ -37,33 +36,16 @@ const Home = () => {
   const page = Number(searchParams.get('page')) || 1;
   const ITEMS_PER_PAGE = 20;
 
-  //스크롤 사이트 상단으로 올리기 
+  //스크롤 사이트 상단으로 올리기
+  // 스켈레톤은 실제 강의 요청 상태(isFetching)가 담당하므로 여기서는 스크롤만 한다.
+  // (이전에는 600ms·300ms 타이머로 스켈레톤을 껐다 켜서, 응답이 늦으면 이전 목록이 잠깐 보였음)
   useEffect(() => {
-    setScrollLoading(true);
-
     window.scrollTo({
       top: 0,
       left: 0,
       behavior: 'smooth'
     });
-
-    const timer = setTimeout(() => {
-      setScrollLoading(false);
-    }, 600);
-
-    return () => clearTimeout(timer);
   }, [page])
-
-  //플랫폼, 카테고리 선택시 스켈레톤ui 
-  useEffect(() => {
-    setScrollLoading(true);
-
-    const timer = setTimeout(() => {
-      setScrollLoading(false);
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [platform, category, subCategory, current_category.sort])
 
   //플랫폼 및 카테고리 헤더 선택 영역
   const platformTitle = platform.map(p => p.englishName);
@@ -185,37 +167,61 @@ const Home = () => {
 
 
   //강의 요청
-  const fetchCourses = async () => {
-
-    try {
-      const response = await api.get('/api/v1/courses', {
-        params: {
-          ...(selectedPlatform && { platform: selectedPlatform }),
-          ...(selectedCategory && { category: selectedCategory }),
-          ...(selectedSubCategory.length > 0 && {
-            subCategories: selectedSubCategory
-          }),
-          sort: current_category.sort,
-          page: page - 1,
-          size: ITEMS_PER_PAGE,
-        }
-      });
-
-      setCourses(response.data.data.content);
-      setTotalItems(response.data.data.page.totalElements);
-      setTotalPages(response.data.data.page.totalPages);
-
-    } catch (error) {
-       setError(error);
-    }
-
-  };
+  // 지금 화면에 필요한 강의 목록 조건을 하나의 문자열로 만든 값 (요청 구분용 key)
+  // 배열(selectedSubCategory)은 렌더링마다 새로 만들어지므로 문자열로 바꿔 effect가 조건이 바뀔 때만 실행되게 한다.
+  const courseQuery = JSON.stringify({
+    platform: selectedPlatform,
+    category: selectedCategory,
+    subCategories: selectedSubCategory,
+    sort: current_category.sort,
+    page,
+  });
+  // 마지막으로 응답(성공 또는 실패)을 받은 조건. 처음엔 null
+  const [loadedQuery, setLoadedQuery] = useState(null);
+  // 요청 중 여부는 저장하지 않고 계산: 지금 조건의 응답을 아직 못 받았으면 요청 중 → 스켈레톤
+  const isFetching = loadedQuery !== courseQuery;
+  const [courseError, setCourseError] = useState(null);
+  // 찜 토글 후 목록을 다시 불러오기 위한 값. courseQuery에는 넣지 않아서 스켈레톤 없이 조용히 갱신된다.
+  const [refreshCount, setRefreshCount] = useState(0);
 
   useEffect(() => {
+    const query = JSON.parse(courseQuery);
+    // 조건이 바뀌거나 화면을 떠나면 진행 중인 요청을 취소
+    const controller = new AbortController();
 
-    fetchCourses();
+    api.get('/api/v1/courses', {
+      params: {
+        ...(query.platform && { platform: query.platform }),
+        ...(query.category && { category: query.category }),
+        ...(query.subCategories.length > 0 && {
+          subCategories: query.subCategories
+        }),
+        sort: query.sort,
+        page: query.page - 1,
+        size: ITEMS_PER_PAGE,
+      },
+      signal: controller.signal,
+    })
+      .then((response) => {
+        setCourses(response.data.data.content);
+        setTotalItems(response.data.data.page.totalElements);
+        setTotalPages(response.data.data.page.totalPages);
+        setCourseError(null);
+        setLoadedQuery(courseQuery);
+      })
+      .catch((error) => {
+        // 취소된 이전 조건의 요청은 상태를 바꾸지 않는다
+        if (error.code === 'ERR_CANCELED') return;
 
-  }, [page, ITEMS_PER_PAGE, selectedPlatform, selectedCategory, JSON.stringify(selectedSubCategory), current_category.sort]);
+        console.error(error);
+        setCourseError(error);
+        setCourses([]);
+        setTotalPages(0);
+        setLoadedQuery(courseQuery);
+      });
+
+    return () => controller.abort();
+  }, [courseQuery, refreshCount, ITEMS_PER_PAGE]);
 
 
   //서브 카테고리 다중선택 토글
@@ -357,17 +363,25 @@ const Home = () => {
                 </ul>
               )}
             </div>
-            {scrollLoading
-              ?
+            {/* 요청 중 → 오류 → 결과 순서로 판단 */}
+            {isFetching ? (
               <SkeletonList />
-              :
+            ) : courseError ? (
+              <div className='empty-result' role='alert'>
+                <h3>강의 목록을 불러오지 못했어요.</h3>
+                <p>잠시 후 다시 시도해 주세요.</p>
+              </div>
+            ) : (
               <div className='item__card'>
                 {courses.map(course => (
-                  <CourseCard course={course} key={course.id} onAction={fetchCourses} />
-
+                  <CourseCard
+                    course={course}
+                    key={course.id}
+                    onAction={() => setRefreshCount((count) => count + 1)}
+                  />
                 ))}
               </div>
-            }
+            )}
 
             {totalPages > 0 && (
               <Pagination
