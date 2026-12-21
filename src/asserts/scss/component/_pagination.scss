@@ -2,7 +2,7 @@
     text-align: center;
 
     button {
-        background-color: var(--white200);
+        background-color: var(--color-surface-sub);
         padding: 13px 19px;
         margin: 8px;
         border-radius: 1000px;
@@ -10,11 +10,11 @@
     }
 
     .no_active:hover {
-        background-color: var(--boxshadow-blue);
+        background-color: var(--color-primary-shadow);
     }
 
     .active {
-        background-color: var(--blue);
-        color: var(--black);
+        background-color: var(--color-primary);
+        color: var(--color-text);
     }
 }

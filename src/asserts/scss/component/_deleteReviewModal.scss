@@ -12,17 +12,19 @@
 
 .delete_modal {
     width: 520px;
-    background: #fff;
+    background: var(--color-surface);
     border-radius: 18px;
     padding: 38px 32px 32px;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+    outline: 1px solid var(--color-card-outline); // 다크에서만 보이는 외곽선 (라이트는 투명)
+    outline-offset: -1px;
 
     animation: modalFade .2s ease;
 
     h2 {
         font-size: 2rem;
         font-weight: 700;
-        color: var(--black100);
+        color: var(--color-text-strong);
         text-align: center;
         margin-bottom: 28px;
     }
@@ -30,7 +32,7 @@
     p {
         font-size: 1.3rem;
         line-height: 1.8;
-        color: #6B7280;
+        color: var(--color-text-muted);
         text-align: center;
         word-break: keep-all;
     }
@@ -55,12 +57,12 @@
         }
 
         .cancel_button {
-            background: white;
-            border: 1px solid #E5E7EB;
-            color: #374151;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border-strong);
+            color: var(--color-text-secondary);
 
             &:hover {
-                background: #F9FAFB;
+                background: var(--color-surface-sub);
             }
         }
 

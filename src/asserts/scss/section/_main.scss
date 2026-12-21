@@ -36,9 +36,9 @@
                 padding: 4px 96px 4px 48px;
                 align-items: center;
                 border-radius: 100px;
-                border: 1px solid var(--white100);
-                background: var(--white);
-                box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10);
+                border: 1px solid var(--color-border);
+                background: var(--color-surface);
+                box-shadow: var(--shadow-card);
 
                 .searchinput {
                     width: 100%;
@@ -47,6 +47,9 @@
                     border: none;
                     outline: none;
                     flex-grow: 1;
+                    // 브라우저 기본 input 배경(다크에서 회색)을 쓰지 않고 검색창(.search-Input) 배경을 그대로 보이게 함
+                    background: transparent;
+                    color: var(--color-text);
                 }
             }
 
@@ -58,6 +61,7 @@
                 width: 20px;
                 height: 20px;
                 opacity: 0.8;
+                filter: var(--logo-filter);
             }
 
             .search-btn {
@@ -71,9 +75,9 @@
                 flex-direction: column;
                 align-items: flex-start;
                 border-radius: 100px;
-                color: var(--white);
-                background: var(--blue);
-                box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10);
+                color: var(--color-on-primary);
+                background: var(--color-primary);
+                box-shadow: var(--shadow-card);
             }
 
             @media (max-width: 768px) {
@@ -94,8 +98,8 @@
             line-height: 24px;
             gap: 12px;
             border-radius: 100px;
-            color: var(--white);
-            background: linear-gradient(180deg, var(--blue) 0%, #4D94FF 100%);
+            color: var(--color-on-primary);
+            background: linear-gradient(180deg, var(--color-primary) 0%, #4D94FF 100%);
             box-shadow: 0 4px 14px 0 rgba(0, 102, 255, 0.39);
             transition: 0.5s;
         }
@@ -109,13 +113,13 @@
             align-items: flex-start;
             width: 90%;
             gap: 6px;
-            background-color: #FFF5F5;
-            border: 1.5px solid #F5A0A0;
+            background-color: var(--color-danger-soft);
+            border: 1.5px solid var(--color-danger-border);
             border-radius: 8px;
             padding: 10px;
 
             svg {
-                color: #E53E3E;
+                color: var(--color-danger);
                 font-size: 16px;
                 margin-top: 1px;
                 flex-shrink: 0;
@@ -130,7 +134,7 @@
                     margin: 0;
 
                     &:first-child {
-                        color: #C53030;
+                        color: var(--color-danger-strong);
                         font-size: 1.5rem;
                         font-weight: 700;
                     }
@@ -168,22 +172,22 @@
                     flex-shrink: 0;
                     border-radius: 100px;
                     font-weight: 700;
-                    border: 1px solid var(--white100);
-                    color: var(--black);
-                    background: var(--white);
+                    border: 1px solid var(--color-border);
+                    color: var(--color-text);
+                    background: var(--color-surface);
                     transition: 0.3s;
                 }
 
                 a:hover {
-                    border: 1px solid var(--blue);
-                    box-shadow: 0 1px 6px -1px var(--boxshadow-blue), 0 2px 4px -2px var(--boxshadow-blue);
+                    border: 1px solid var(--color-primary);
+                    box-shadow: 0 1px 6px -1px var(--color-primary-shadow), 0 2px 4px -2px var(--color-primary-shadow);
                 }
 
                 .active {
-                    color: var(--white);
-                    background: var(--blue);
-                    border: 1px solid var(--blue);
-                    box-shadow: 0 3px 6px -1px var(--boxshadow-blue), 0 2px 4px -2px var(--boxshadow-blue);
+                    color: var(--color-on-primary);
+                    background: var(--color-primary);
+                    border: 1px solid var(--color-primary);
+                    box-shadow: 0 3px 6px -1px var(--color-primary-shadow), 0 2px 4px -2px var(--color-primary-shadow);
                 }
 
             }
@@ -212,21 +216,21 @@
                     flex-shrink: 0;
                     border-radius: 100px;
                     font-weight: 700;
-                    border: 1px solid var(--white100);
-                    color: var(--black);
-                    background: var(--white);
+                    border: 1px solid var(--color-border);
+                    color: var(--color-text);
+                    background: var(--color-surface);
                     transition: 0.4s;
                 }
 
                 button:hover,
                 a:hover {
-                    border: 1px solid var(--black100);
+                    border: 1px solid var(--color-inverse-bg);
                 }
 
                 .active {
-                    color: var(--white);
-                    background: var(--black100);
-                    border: 1px solid var(--black100);
+                    color: var(--color-on-inverse);
+                    background: var(--color-inverse-bg);
+                    border: 1px solid var(--color-inverse-bg);
                 }
             }
         }
@@ -235,7 +239,7 @@
 
     .home_item_section,
     .search_item_section {
-        background-color: var(--white200);
+        background-color: var(--color-surface-sub);
         width: 100vw;
         min-height: 50vh;
 
@@ -263,7 +267,7 @@
                 border: none;
                 font-size: 16px;
                 font-weight: 600;
-                color: var(--black200);
+                color: var(--color-text-secondary);
             }
 
             .dropdown-menu {
@@ -272,9 +276,11 @@
                 right: 0;
                 width: 200px;
                 padding: 10px;
-                background: var(--white);
+                background: var(--color-surface);
                 border-radius: 14px;
-                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+                box-shadow: var(--shadow-popover);
+                outline: 1px solid var(--color-card-outline); // 다크에서만 보이는 외곽선 (라이트는 투명)
+                outline-offset: -1px;
                 list-style: none;
                 margin: 0;
                 z-index: 1;
@@ -292,7 +298,7 @@
 
             .home-dropdown__item:hover,
             .home-dropdown__item.active {
-                background: rgba(0, 0, 0, 0.05);
+                background: var(--color-hover);
             }
 
             .empty-result {
@@ -310,12 +316,12 @@
                     font-size: 2rem;
                     font-weight: 700;
                     margin-bottom: 12px;
-                    color: #45556C;
+                    color: var(--color-text-secondary);
                 }
 
                 p {
                     font-size: 1.5rem;
-                    color: #888;
+                    color: var(--color-text-faint);
                 }
             }
 
@@ -348,11 +354,19 @@
             box-sizing: border-box;
             border-radius: 18px;
             gap: 24px;
-            background-color: var(--white);
+            background-color: var(--color-surface);
             overflow: hidden;
             -webkit-transition: .5s ease-in-out;
             transition: .5s ease-in-out;
-            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10);
+            box-shadow: var(--shadow-card);
+            outline: 1px solid var(--color-card-outline); // 다크에서만 보이는 외곽선 (라이트는 투명)
+            outline-offset: -1px;
+
+            // 위 outline이 링크의 기본 포커스 표시를 덮으므로 키보드 포커스 표시를 따로 지정
+            &:focus-visible {
+                outline: 2px solid var(--color-focus-ring);
+                outline-offset: 2px;
+            }
 
             @media (max-width: 635px) {
                 max-width: 100%;
@@ -381,8 +395,8 @@
                     left: 10px;
                     border-radius: 8px;
                     border: 1px solid rgba(0, 0, 0, 0.00);
-                    background: rgba(255, 255, 255, 0.90);
-                    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10);
+                    background: var(--color-badge-bg);
+                    box-shadow: var(--shadow-card);
                     font-weight: bold;
                 }
 
@@ -396,9 +410,9 @@
                     justify-content: center;
                     align-items: center;
                     border-radius: 100px;
-                    color: var(--gray100);
-                    background: var(--white);
-                    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10);
+                    color: var(--color-text-faint);
+                    background: var(--color-surface);
+                    box-shadow: var(--shadow-card);
                 }
 
                 .course-wishes,
@@ -409,7 +423,7 @@
                 .active {
 
                     svg {
-                        color: var(--blue);
+                        color: var(--color-primary-text);
                     }
                 }
 
@@ -448,7 +462,7 @@
                         padding: 0px 40px 30px 0;
                         align-items: center;
                         align-self: stretch;
-                        color: var(--black400);
+                        color: var(--color-text-strong);
                         font-size: 1.8rem;
                         font-weight: 700;
                         line-height: 24.75px;
@@ -456,7 +470,7 @@
                     }
 
                     p {
-                        color: var(--gray200);
+                        color: var(--color-text-sub);
                     }
 
                 }
@@ -491,7 +505,7 @@
                             }
 
                             .comments {
-                                color: var(--gray100);
+                                color: var(--color-text-faint);
                                 font-family: Inter;
                                 font-weight: 400;
                                 font-size: 1.2rem;
@@ -508,7 +522,7 @@
                     .ㅣ {
                         width: 1px;
                         min-height: 12px;
-                        background: var(--white100);
+                        background: var(--color-border);
                     }
 
                     .wish {

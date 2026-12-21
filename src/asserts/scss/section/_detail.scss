@@ -7,7 +7,7 @@
     gap: 32px;
     flex-shrink: 0;
     align-self: stretch;
-    background: var(--white200);
+    background: var(--color-surface-sub);
 
     @media (max-width: 768px) {
         align-items: center;
@@ -53,8 +53,8 @@
                 .information-platform {
                     padding: 3px 12px;
                     border-radius: 8px;
-                    color: var(--white);
-                    background-color: var(--black400);
+                    color: var(--color-bg);
+                    background-color: var(--color-text-strong);
                     font-size: 1rem;
                     line-height: 15px;
                     letter-spacing: 0.117px;
@@ -63,7 +63,7 @@
                 }
 
                 h1 {
-                    color: var(--black400);
+                    color: var(--color-text-strong);
                     font-size: 2.4rem;
                     font-weight: 700;
                     line-height: 33px;
@@ -76,7 +76,7 @@
                 }
 
                 p {
-                    color: var(--black200);
+                    color: var(--color-text-secondary);
                 }
 
                 .information-stars {
@@ -87,7 +87,7 @@
                     svg {
                     font-size: 1.5rem;
                     gap: 3px;
-                    color: var(--yellow);
+                    color: var(--color-star);
 
                     }
                     
@@ -99,7 +99,7 @@
                         leading-trim: NONE;
                         line-height: 24px;
                         letter-spacing: -0.31px;
-                        color: var(--black);
+                        color: var(--color-text);
                         margin-left: 8px;
 
 
@@ -119,9 +119,9 @@
 
                 .detail-btn {
                     border-radius: 8px;
-                    color: var(--white);
-                    background: var(--blue);
-                    box-shadow: 0 1px 3px 0 var(--blue100), 0 1px 2px -1px var(--blue100);
+                    color: var(--color-on-primary);
+                    background: var(--color-primary);
+                    box-shadow: 0 1px 3px 0 var(--color-primary-soft), 0 1px 2px -1px var(--color-primary-soft);
                     padding: 9px 12px 8px 9px;
                     justify-content: center;
                     align-items: flex-start;
@@ -137,9 +137,9 @@
                     width: 36px;
                     height: 36px;
                     border-radius: 8px;
-                    border: 1px solid var(--blue);
-                    background: var(--white);
-                    color: var(--blue);
+                    border: 1px solid var(--color-primary);
+                    background: var(--color-surface);
+                    color: var(--color-primary-text);
                     transition: transform 0.15s ease;
 
                 }
@@ -160,7 +160,7 @@
         flex-direction: column;
         width: 100%;
         padding-top: 25px;
-        border-top: 1px solid var(--white100);
+        border-top: 1px solid var(--color-border);
         gap: 16px;
 
         .review-header {
@@ -171,7 +171,7 @@
             align-self: stretch;
 
             h2 {
-                color: var(--black400);
+                color: var(--color-text-strong);
                 font-family: Inter;
                 font-size: 2rem;
                 font-style: normal;
@@ -202,21 +202,21 @@
                     button {
                         padding: 5.5px 9px 4.5px 9px;
                         border-radius: 16777200px;
-                        border: 1px solid var(--white100);
-                        background-color: var(--white);
+                        border: 1px solid var(--color-border);
+                        background-color: var(--color-surface);
                         font-size: 1.2rem;
                     }
 
                     .active {
-                        background-color: var(--black100);
-                        color: var(--white);
+                        background-color: var(--color-inverse-bg);
+                        color: var(--color-on-inverse);
 
                     }
                 }
 
                 .ㅣ {
                     width: 1px;
-                    background: var(--white100);
+                    background: var(--color-border);
                 }
 
                 .review-write {
@@ -228,11 +228,11 @@
                         align-items: flex-start;
                         gap: 4px;
                         border-radius: 16777200px;
-                        color: var(--white);
-                        background: var(--blue);
+                        color: var(--color-on-primary);
+                        background: var(--color-primary);
                         font-size: 1.2rem;
                         font-weight: 700;
-                        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10);
+                        box-shadow: var(--shadow-card);
                     }
 
 
@@ -251,7 +251,7 @@
     .review-modal {
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.5);
+        background: var(--color-overlay);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -263,9 +263,11 @@
         position: relative;
         width: min(520px, 70vw);
         height: min(740px, 90vh);
-        background: var(--white);
+        background: var(--color-surface);
         border-radius: 18px;
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        outline: 1px solid var(--color-card-outline); // 다크에서만 보이는 외곽선 (라이트는 투명)
+        outline-offset: -1px;
         padding: 28px 28px 18px;
         display: flex;
         flex-direction: column;
@@ -321,7 +323,7 @@
     .review-modal-subtitle {
         margin: 8px 0;
         text-align: center;
-        color: var(--gray300);
+        color: var(--color-text-muted);
         font-size: 1.5rem;
     }
 
@@ -346,14 +348,14 @@
             width: 100%;
             min-height: 180px;
             resize: vertical;
-            border: 1px solid var(--white100);
+            border: 1px solid var(--color-border);
             border-radius: 12px;
             padding: 14px;
             outline: none;
-            background: var(--white);
+            background: var(--color-surface);
 
             &:focus {
-                border-color: #93c5fd;
+                border-color: var(--color-focus-ring);
                 box-shadow: 0px 0px 20px rgba(59, 130, 246, 0.15);
             }
         }
@@ -369,9 +371,9 @@
 
     .file-dropzone {
         display: block;
-        border: 2px dashed #d1d5db;
+        border: 2px dashed var(--color-border-hover);
         border-radius: 14px;
-        background: #f9fafb;
+        background: var(--color-surface-sub);
         padding: 18px;
 
         input {
@@ -379,8 +381,8 @@
         }
 
         &:hover {
-            border-color: #93c5fd;
-            background: var(--black300);
+            border-color: var(--color-focus-ring);
+            background: var(--color-hover);
         }
     }
 
@@ -391,7 +393,7 @@
         align-items: center;
         justify-content: center;
         gap: 10px;
-        color: var(--gray300);
+        color: var(--color-text-muted);
         text-align: center;
 
         .upload-icon {
@@ -400,15 +402,15 @@
             border-radius: 999px;
             display: grid;
             place-items: center;
-            background: var(--white);
-            border: 1px solid var(--white300);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border-strong);
             font-size: 1.8rem;
             transition: 0.5s;
         }
 
         &:hover {
             .upload-icon {
-                color: var(--blue);
+                color: var(--color-primary-text);
                 transform: scale(1.1);
             }
         }
@@ -424,7 +426,7 @@
 
     .review-modal-notice {
         margin-top: 10px;
-        color: var(--gray300);
+        color: var(--color-text-muted);
         font-size: 1.25rem;
         line-height: 1.55;
 
@@ -437,7 +439,7 @@
         display: flex;
         gap: 14px;
         padding-top: 14px;
-        border-top: 1px solid #eef2f7;
+        border-top: 1px solid var(--color-border);
         margin-top: 10px;
 
         button {
@@ -449,14 +451,14 @@
         }
 
         .btn-cancel {
-            background: var(--white);
-            border: 1px solid var(--white300);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border-strong);
         }
 
         .btn-submit {
-            background: #0066FF;
+            background: var(--color-primary);
             border: 0;
-            color: var(--white);
+            color: var(--color-on-primary);
 
             &:hover {
                 filter: brightness(0.97);

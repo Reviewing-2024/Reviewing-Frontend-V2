@@ -10,12 +10,14 @@
   }
 
   &__container {
-    background: var(--white);
+    background: var(--color-surface);
     border-radius: 12px;
     padding: 28px;
     width: 100%;
     max-width: 420px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    outline: 1px solid var(--color-card-outline); // 다크에서만 보이는 외곽선 (라이트는 투명)
+    outline-offset: -1px;
   }
 
   &__header {
@@ -29,12 +31,12 @@
     font-size: 2rem;
     font-weight: 900;
     margin: 0 0 6px 0;
-    color: var(--black);
+    color: var(--color-text);
   }
 
   &__subtitle {
     font-size: 1.3rem;
-    color: #888;
+    color: var(--color-text-faint);
     margin: 0;
   }
 
@@ -43,12 +45,12 @@
     border: none;
     font-size: 1.6rem;
     cursor: pointer;
-    color: #999;
+    color: var(--color-text-faint);
     padding: 2px 6px;
     line-height: 1;
 
     &:hover {
-      color: #555;
+      color: var(--color-text-secondary);
     }
   }
 
@@ -69,7 +71,7 @@
 
   &__dot {
     font-size: 1.2rem;
-    color: var(--black);
+    color: var(--color-text);
     line-height: 1;
     width: 16px;
     text-align: center;
@@ -77,12 +79,12 @@
   }
 
   &__reason-label {
-    color: #555;
+    color: var(--color-text-secondary);
     font-weight: 700;
 
 
     &--selected {
-      color: var(--black);
+      color: var(--color-text);
       font-weight: 600;
     }
   }
@@ -90,11 +92,11 @@
   &__textarea {
     width: 100%;
     min-height: 80px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-border-strong);
     border-radius: 8px;
     padding: 10px 12px;
-    color: #333;
-    background-color: #F3F3F5;
+    color: var(--color-text);
+    background-color: var(--color-surface-sub);
     resize: vertical;
     outline: none;
     box-sizing: border-box;
@@ -102,7 +104,7 @@
     font-family: inherit;
 
     &:focus {
-      border-color: var(--black);
+      border-color: var(--color-text);
     }
   }
 
@@ -115,15 +117,15 @@
   &__cancel-btn {
     flex: 1;
     padding: 12px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-border-strong);
     border-radius: 8px;
-    background: var(--white);
+    background: var(--color-surface);
     font-weight: 500;
     cursor: pointer;
-    color: #555;
+    color: var(--color-text-secondary);
 
     &:hover {
-      background: #f5f5f5;
+      background: var(--color-surface-sub);
     }
   }
 
@@ -133,7 +135,7 @@
     border: none;
     border-radius: 8px;
     background: #f06fa4;
-    color: var(--white);
+    color: var(--color-on-primary);
     font-weight: 600;
     cursor: pointer;
 

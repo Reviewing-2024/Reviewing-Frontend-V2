@@ -10,7 +10,7 @@
 
         .footer-title {
             h4 {
-                color: var(--black400);
+                color: var(--color-text-strong);
                 font-size: 1.8rem;
                 font-weight: 700;
                 line-height: 28px;
@@ -18,13 +18,13 @@
             }
 
             p {
-                color: var(--gray200);
+                color: var(--color-text-sub);
             }
 
             .footer-contact {
                 margin-top: 32px;
                 align-items: end;
-                color: #62748E;
+                color: var(--color-text-sub);
 
                 .footer-contact-fwBold {
                     font-weight: 700;
@@ -35,7 +35,7 @@
 
         .footer-menu {
             white-space: nowrap;
-            color: var(--gray200);
+            color: var(--color-text-sub);
 
             ul {
                 display: flex;
@@ -46,7 +46,7 @@
                 }
 
                 a:hover {
-                    color: var(--blue);
+                    color: var(--color-primary-text);
                 }
             }
         }
@@ -101,7 +101,7 @@
     .website-information {
         width: 100%;
         text-align: center;
-        color: var(--gray100);
+        color: var(--color-text-muted);
     }
 
 }
