@@ -4,6 +4,7 @@ import api from '../api/axiosInstance.js';
 
 import CourseCard from '../components/component/CourseCard';
 import Pagination from '../components/component/Pagination';
+import SkeletonList from '../components/component/SkeletonCard.jsx';
 import MainSection from '../components/section/MainSection.jsx';
 
 import '../asserts/scss/section/_wish.scss'
@@ -46,35 +47,50 @@ const Wish = () => {
         }
       }, [navigate]);
 
+  // 지금 화면에 필요한 요청을 구분하는 값 (로그인 토큰 + 페이지)
+  const requestKey = `${accessToken ?? ''}|${page}`;
+  // 마지막으로 응답(성공 또는 실패)을 받은 요청의 key. 처음엔 null
+  const [loadedKey, setLoadedKey] = useState(null);
+  // 요청 중 여부는 저장하지 않고 계산: 지금 필요한 key의 응답을 아직 못 받았으면 요청 중
+  const isFetching = loadedKey !== requestKey;
+  const [error, setError] = useState(null);
+  // 찜 해제 후 목록을 다시 불러오기 위한 값. requestKey에는 넣지 않아서 스켈레톤 없이 조용히 갱신된다.
+  const [refreshCount, setRefreshCount] = useState(0);
+
   //강의 조회
-  const fetchCourses = async () => {
-
-    try {
-
-      const response = await api.get(
-        '/api/v1/members/me/wishes',
-        {
-          params: { 
-            page: page - 1, size: ITEMS_PER_PAGE 
-          },
-        }
-      );
-
-      setCourses(response.data.data.content);
-      setCourseCount(response.data.data.page.totalElements);
-      setTotalPages(response.data.data.page.totalPages);
-
-    } catch (error) {
-      console.error(error);
-    }
-
-  };
-
   useEffect(() => {
+    // 페이지가 바뀌거나 화면을 떠나면 진행 중인 요청을 취소
+    const controller = new AbortController();
 
-    fetchCourses();
+    api.get(
+      '/api/v1/members/me/wishes',
+      {
+        params: {
+          page: page - 1, size: ITEMS_PER_PAGE
+        },
+        signal: controller.signal,
+      }
+    )
+      .then((response) => {
+        setCourses(response.data.data.content);
+        setCourseCount(response.data.data.page.totalElements);
+        setTotalPages(response.data.data.page.totalPages);
+        setError(null);
+        setLoadedKey(requestKey);
+      })
+      .catch((error) => {
+        // 취소된 이전 요청은 상태를 바꾸지 않는다 (새 요청의 결과를 덮어쓰지 않도록)
+        if (error.code === 'ERR_CANCELED') return;
 
-  }, [accessToken, page]);
+        console.error(error);
+        setError(error);
+        setCourses([]);
+        setTotalPages(0);
+        setLoadedKey(requestKey);
+      });
+
+    return () => controller.abort();
+  }, [requestKey, page, refreshCount]);
 
 
   return (
@@ -104,7 +120,15 @@ const Wish = () => {
           </div>
 
           <div className='home__item'>
-            {courses.length === 0 ? (
+            {/* 요청 중 → 오류 → 결과 없음 → 결과 있음 순서로 판단 */}
+            {isFetching ? (
+              <SkeletonList />
+            ) : error ? (
+              <div className='empty-result' role='alert'>
+                <h3>찜한 강의를 불러오지 못했어요.</h3>
+                <p>잠시 후 다시 시도해 주세요.</p>
+              </div>
+            ) : courses.length === 0 ? (
               <div className='empty-result'>
                 <h3>찜한 강의가 없습니다.</h3>
                 <p>강의를 찜해 여기에서 확인해보세요!</p>
@@ -115,7 +139,7 @@ const Wish = () => {
                   <CourseCard
                     course={course}
                     key={course.id}
-                    onAction={fetchCourses}
+                    onAction={() => setRefreshCount((count) => count + 1)}
                   />
                 ))}
               </div>

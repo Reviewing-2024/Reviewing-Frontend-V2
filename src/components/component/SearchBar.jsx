@@ -27,7 +27,8 @@ const Search = () => {
 
       return;
     }
-    navigate(`/search?s=${searchKeyword}`);
+    // &, #, % 등이 들어간 검색어도 쿼리가 깨지지 않도록 인코딩
+    navigate(`/search?s=${encodeURIComponent(searchKeyword)}`);
   };
 
   //강의 추천 모달 오픈
